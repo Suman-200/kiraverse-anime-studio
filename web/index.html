@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100f1b"><title>KiraVerse — Anime Character Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="importmap">
+  {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">✦</span> KIRA<span>VERSE</span></a><div class="top-note">ANIME CHARACTER STUDIO</div><span class="status"><i></i> Studio ready</span></header>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="side-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h1>Characters</h1></div><span id="count" class="count">24</span></div>
+      <input id="search" class="search" placeholder="⌕  Search characters or anime..." autocomplete="off">
+      <div id="animeFilters" class="filters"></div>
+      <div id="characterList" class="character-list"></div>
+    </aside>
+    <section class="studio">
+      <div class="stage-head"><div><p class="eyebrow" id="animeName">CHARACTER STUDIO</p><h2 id="characterName">Choose a character</h2><p id="roleName" class="muted">Select someone from your collection</p></div><div class="stage-actions"><button id="resetView" class="ghost">↺ Reset view</button><button id="spin" class="ghost active">◎ Auto rotate</button></div></div>
+      <div class="stage-wrap">
+        <div class="stage-grid"></div><div class="stage-glow"></div>
+        <div id="viewer" class="viewer"></div>
+        <div class="stage-caption"><span>INTERACTIVE 3D PREVIEW</span><span>DRAG TO ROTATE · SCROLL TO ZOOM</span></div>
+        <div id="loading" class="loading">Preparing character model…</div>
+      </div>
+      <div class="controls">
+        <div class="control-group"><label>ANIMATION</label><div class="segmented"><button data-motion="idle" class="selected">Idle</button><button data-motion="wave">Wave</button><button data-motion="happy">Happy</button><button data-motion="walk">Walk</button></div></div>
+        <div class="control-group"><label>MODEL VIEW</label><div class="segmented"><button data-view="front" class="selected">Front</button><button data-view="side">Side</button><button data-view="back">Back</button></div></div>
+        <div class="control-group speed"><label>ANIMATION SPEED <b id="speedValue">1.0×</b></label><input id="speed" type="range" min=".3" max="2" value="1" step=".1"></div>
+      </div>
+      <section class="chat-panel"><div class="chat-title"><div><p class="eyebrow">CHARACTER CHAT</p><h3>Talk with <span id="chatCharacter">your character</span></h3></div><select id="language"><option>English</option><option>Telugu</option><option>Hindi</option></select></div><div id="messages" class="messages"><div class="welcome">✦ <span>Select a character and send a message to start a fan-made roleplay chat.</span></div></div><form id="chatForm" class="chat-form"><input id="message" placeholder="Say something…" autocomplete="off"><button type="submit">Send ↗</button></form><p class="fineprint">Fan-made experience. Not affiliated with or endorsed by the anime creators or rights holders.</p></section>
+    </section>
+  </main>
+  <script type="module" src="/assets/app.js"></script>
+</body></html>
